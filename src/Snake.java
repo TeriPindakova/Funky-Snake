@@ -151,7 +151,7 @@ public class Snake {
     }
 
     public boolean checkWallCollision() {
-        return x[0] < NewSnakeGame.UNIT_SIZE ||
+        return  x[0] < NewSnakeGame.UNIT_SIZE ||
                 x[0] >= NewSnakeGame.SCREEN_WIDTH - NewSnakeGame.UNIT_SIZE ||
                 y[0] < NewSnakeGame.UNIT_SIZE ||
                 y[0] >= NewSnakeGame.SCREEN_HEIGHT - NewSnakeGame.UNIT_SIZE;

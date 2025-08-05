@@ -5,10 +5,10 @@ public class NewSnakeGame extends JFrame {
     public static final int SCREEN_WIDTH = 600;
     public static final int SCREEN_HEIGHT = 600;
     public static final int UNIT_SIZE = 20;
-    public static final int DELAY = 100;   //milisekund - rychlost hada
+    public static final int DELAY = 110;   //milisekund - rychlost hada
 
     public NewSnakeGame() {
-        this.setTitle("Snake game");//nadefinujeme okýnko
+        this.setTitle("Funky Snake Game");//nadefinujeme okýnko
         GamePanel gamePanel = new GamePanel();
         this.add(gamePanel);
         this.pack();

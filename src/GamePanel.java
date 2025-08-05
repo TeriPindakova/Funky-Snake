@@ -1,12 +1,12 @@
 import javax.swing.*;
+import javax.swing.Timer;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.util.ArrayList;
+import java.util.*;
 import java.util.List;
-import java.util.Random;
 
 public class GamePanel extends JPanel implements ActionListener {   //grid kde snake funguje Jpanel je vevnitř Jframe
 
@@ -186,21 +186,48 @@ public class GamePanel extends JPanel implements ActionListener {   //grid kde s
         repaint();
     }
 
-
-
-
     private void checkAppleCollision() {
+        Set<Integer> eatenApples = new HashSet<>();
+
         for (int i = apples.size() - 1; i >= 0; i--) {
             Apple apple = apples.get(i);
             if (snake.getHeadX() == apple.getX() && snake.getHeadY() == apple.getY()) {
                 score += apple.getValue();
                 snake.grow();
+                eatenApples.add(apple.getValue());
                 apples.remove(i);
             }
         }
 
-        if (apples.isEmpty()) {
-            spawnApples();
+        if (!eatenApples.isEmpty()) {
+            respawnEatenApples(eatenApples);
+        }
+    }
+    private void respawnEatenApples(Set<Integer> eaten) {
+        Random random = new Random();
+
+        for (int value : eaten) {
+            Color color;
+
+            switch (value) {
+                case 1:
+                    color = new Color(225, 191, 7); // yellow
+                    break;
+                case 2:
+                    color = new Color(225, 91, 7);  // orange
+                    break;
+                case 3:
+                    color = new Color(225, 7, 65);  // red
+                    break;
+                default:
+                    continue; // unknown value, skip
+            }
+
+            apples.add(new Apple(
+                    getRandomGridCoord(random, NewSnakeGame.SCREEN_WIDTH),
+                    getRandomGridCoord(random, NewSnakeGame.SCREEN_HEIGHT),
+                    color,
+                    value));
         }
     }
 
@@ -258,27 +285,36 @@ public class GamePanel extends JPanel implements ActionListener {   //grid kde s
         Random random = new Random();
 
 //jabka- logika jejich vytvařeni
-    apples.add(new Apple(
-            getRandomGridCoord(random, NewSnakeGame.SCREEN_WIDTH),
-            getRandomGridCoord(random, NewSnakeGame.SCREEN_HEIGHT),
-            new Color(225, 191, 7), 1));
+        apples.add(new Apple(
+                getRandomGridCoord(random, NewSnakeGame.SCREEN_WIDTH),
+                getRandomGridCoord(random, NewSnakeGame.SCREEN_HEIGHT),
+                new Color(225, 191, 7), 1));
 
-    apples.add(new Apple(
-            getRandomGridCoord(random, NewSnakeGame.SCREEN_WIDTH),
-            getRandomGridCoord(random, NewSnakeGame.SCREEN_HEIGHT),
-            new Color(225, 91, 7), 2));
+        apples.add(new Apple(
+                getRandomGridCoord(random, NewSnakeGame.SCREEN_WIDTH),
+                getRandomGridCoord(random, NewSnakeGame.SCREEN_HEIGHT),
+                new Color(225, 91, 7), 2));
 
-     apples.add(new Apple(
-             getRandomGridCoord(random, NewSnakeGame.SCREEN_WIDTH),
-             getRandomGridCoord(random, NewSnakeGame.SCREEN_HEIGHT),
-             new Color(225, 7, 65), 3));
+        apples.add(new Apple(
+                getRandomGridCoord(random, NewSnakeGame.SCREEN_WIDTH),
+                getRandomGridCoord(random, NewSnakeGame.SCREEN_HEIGHT),
+                new Color(225, 7, 65), 3));
     }
+
+//    private boolean containsAppleWithValue(int value) {
+//        for (Apple apple : apples) {
+//            if (apple.getValue() == value) {
+//                return true;
+//            }
+//        }
+//        return false;
+//    }
 
     private void restartGame() {
         score = 0;
         directionChanged = false;
         gameOver = false;
-        snake.reset(); // Pozor! Tuto metodu musíš přidat ve třídě Snake
+        snake.reset();
         spawnApples();
         timer.start();
         repaint();
